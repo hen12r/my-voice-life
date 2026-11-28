@@ -1,0 +1,27 @@
+# Quick check (a few seconds, Linux): are the TestFlight settings present in this repository?
+# Prints present / MISSING only, never a value. Run it from Actions → "TestFlight settings check".
+name: TestFlight settings check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Settings (present / missing only)
+        run: |
+          missing=0
+          check() { if [ -n "$2" ]; then echo "present: $1"; else echo "MISSING: $1"; missing=1; fi; }
+          echo "--- Repository variables ---"
+          if [ "${{ vars.IOS_TESTFLIGHT_ENABLED }}" = "true" ]; then echo "present: IOS_TESTFLIGHT_ENABLED = true"; else echo "MISSING: IOS_TESTFLIGHT_ENABLED (must be exactly: true)"; missing=1; fi
+          check APPLE_TEAM_ID "${{ vars.APPLE_TEAM_ID }}"
+          check IOS_BUNDLE_ID "${{ vars.IOS_BUNDLE_ID }}"
+          check VITE_SUPABASE_URL "${{ vars.VITE_SUPABASE_URL }}"
+          check VITE_SUPABASE_PUBLISHABLE_KEY "${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}"
+          echo "--- Repository secrets ---"
+          check APP_STORE_CONNECT_KEY_ID "${{ secrets.APP_STORE_CONNECT_KEY_ID != '' && 'x' || '' }}"
+          check APP_STORE_CONNECT_ISSUER_ID "${{ secrets.APP_STORE_CONNECT_ISSUER_ID != '' && 'x' || '' }}"
+          check APP_STORE_CONNECT_KEY_P8 "${{ secrets.APP_STORE_CONNECT_KEY_P8 != '' && 'x' || '' }}"
+          if [ "$missing" = 1 ]; then echo "::error::Some TestFlight settings are missing (see above)"; exit 1; fi
+          echo "All TestFlight settings are present."
