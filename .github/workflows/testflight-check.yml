@@ -1,7 +1,11 @@
 # Quick check (a few seconds, Linux): are the TestFlight settings present in this repository?
 # Prints present / MISSING only, never a value. Run it from Actions → "TestFlight settings check".
 name: TestFlight settings check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/stripe-billing]
+    paths: ['.github/workflows/testflight-check.yml']
 permissions:
   contents: read
 jobs:
