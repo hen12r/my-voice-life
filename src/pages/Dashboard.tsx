@@ -85,7 +85,7 @@ export default function Dashboard() {
       {!data && !error && <Spinner label={t('common.loading')} />}
 
       {data && (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader title={t('dash.priorities')} icon={<Target className="size-4 text-accent-600" />} />
             <p className="px-5 text-xs text-muted">{t('dash.prioritiesHint')}</p>

@@ -1,3 +1,28 @@
+# ⚡ Les 3 codes à mettre dans GitHub (l'étape qui bloque)
+Dans GitHub : **github.com/hen12r/my-voice-life → Settings → Secrets and variables → Actions**. Les noms doivent apparaître sous **« Repository secrets »**, pas sous « Environment secrets ».
+
+| Secret (bouton « New repository secret ») | Où le trouver (compte Apple de l'adulte, appstoreconnect.apple.com) |
+|---|---|
+| `APP_STORE_CONNECT_KEY_ID` | Utilisateurs et accès → Intégrations → API App Store Connect → Clés de l'équipe → colonne **ID de la clé** (environ 10 caractères) |
+| `APP_STORE_CONNECT_ISSUER_ID` | Même page, en haut : **Issuer ID** (un long code avec des tirets) |
+| `APP_STORE_CONNECT_KEY_P8` | Le fichier `AuthKey_XXXX.p8` téléchargé à la création de la clé, ouvert avec le Bloc-notes : tout le texte, de `-----BEGIN PRIVATE KEY-----` à `-----END PRIVATE KEY-----` |
+
+S'il n'y a aucune clé : bouton **+**, nom `GitHub`, accès **App Manager**, puis télécharger le `.p8` (une seule fois possible).
+
+**Onglet « Variables » → « New repository variable » :**
+
+| Nom | Valeur |
+|---|---|
+| `IOS_TESTFLIGHT_ENABLED` | `true` |
+| `APPLE_TEAM_ID` | developer.apple.com → Account → **Membership** → Team ID |
+| `IOS_BUNDLE_ID` | le Bundle ID créé dans developer.apple.com → Identifiers |
+| `VITE_SUPABASE_URL` | `https://nwglzabnezhmxfyuxhmg.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API → clé `sb_publishable_…` |
+
+Ne jamais envoyer ces valeurs dans une discussion. Ensuite, dire « c'est fait » : un contrôle automatique affiche « present » ou « MISSING » pour chaque ligne, sans jamais montrer les valeurs.
+
+---
+
 # App iPhone (App Store) : où on en est et ce qu'il reste à faire
 *English version below.*
 

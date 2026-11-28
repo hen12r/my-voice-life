@@ -89,7 +89,7 @@ export default function Pricing() {
         )}
 
         {!info ? <Card className="p-10"><Spinner label={t('pricing.loading')} /></Card> : (
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {PLANS.map((plan) => {
               const price = plan === 'free' ? null : info.prices.find((p) => p.plan === plan && p.interval === interval) ?? null;
               const isCurrent = current === plan;

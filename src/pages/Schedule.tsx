@@ -91,7 +91,7 @@ export default function Schedule() {
       <div className="mb-4"><Alert kind="info">{t('schedule.deliveryNote')}</Alert></div>
       {error && <div className="mb-4"><Alert>{error}</Alert></div>}
       {!reminders || !events ? <Spinner label={t('common.loading')} /> : (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader title={t('schedule.reminders')} icon={<Bell className="size-4 text-accent-600" />} action={done.length > 0 && <button className="text-xs text-accent-700 hover:underline" onClick={() => setShowDone((s) => !s)}>{t('schedule.completed')} · {done.length}</button>} />
             {overdue.length + upcoming.length === 0 && !showDone ? <EmptyState text={t('schedule.empty')} /> : (

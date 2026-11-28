@@ -117,7 +117,7 @@ export default function Admin() {
           <Stat label={t('admin.providerCalls')} value={tot.provider_calls} source="recorded" />
         </div>
         <p className="px-5 pt-3 text-xs text-muted">{t('admin.tokens')}: <span className="tabular-nums">{tot.audio_tokens.toLocaleString(locale)} / {tot.text_in_tokens.toLocaleString(locale)} / {tot.output_tokens.toLocaleString(locale)} / {tot.thinking_tokens.toLocaleString(locale)}</span></p>
-        <div className="grid gap-6 px-5 py-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 px-5 py-4 lg:grid-cols-2">
           <div>
             <h3 className="mb-2 text-xs font-semibold text-muted">{t('admin.byDay')}</h3>
             {usage.by_day.length === 0 ? <p className="text-sm text-muted">{t('admin.noData')}</p> : (
@@ -201,7 +201,7 @@ function AiControls({ usage, onSave }: { usage: AdminUsageSummary; onSave: (p: P
   return (
     <Card>
       <CardHeader title={t('admin.aiControl')} icon={<Power className={cx('size-4', s.ai_mode === 'off' ? 'text-red-600' : 'text-accent-600')} />} />
-      <div className="grid gap-5 px-5 pb-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 px-5 pb-5 lg:grid-cols-2">
         <div className="space-y-3">
           <Meter label={t('admin.spendToday')} value={usage.spend_today_usd} max={s.daily_ai_budget_usd} />
           <Meter label={t('admin.spendMonth')} value={usage.spend_month_usd} max={s.monthly_ai_budget_usd} />

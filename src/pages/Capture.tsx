@@ -154,7 +154,7 @@ export default function Capture() {
       <div className="animate-fade-up">
         <PageHeader title={t('capture.review')} action={<Button variant="ghost" onClick={reset} icon={<RotateCcw className="size-4" />}>{t('capture.startOver')}</Button>} />
         {error && <div className="mb-4"><Alert>{error}</Alert></div>}
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.4fr]">
           <Card className="h-fit p-5">
             <div className="mb-2 flex items-center justify-between">
               <h2 className="text-sm font-semibold">{t('capture.transcript')}</h2>
@@ -319,7 +319,7 @@ function ReviewCard({ item, index, categories, error, blocked, onChange }: {
               <Input value={item.title} onChange={(e) => onChange({ title: e.target.value })} aria-label={t('common.title')} maxLength={300} />
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label={t('common.category')}>
               <Select value={item.category ?? ''} onChange={(e) => onChange({ category: e.target.value || null })}>
                 <option value="">{t('common.none')}</option>

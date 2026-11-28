@@ -88,7 +88,7 @@ export default function Settings() {
         <CardHeader title={t('settings.profile')} />
         <form onSubmit={save} className="space-y-4 px-5 pb-5">
           <Field label={t('auth.name')}><Input value={form.display_name ?? ''} maxLength={80} onChange={(e) => set('display_name', e.target.value)} /></Field>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label={t('settings.language')}>
               <Select value={form.ui_language} onChange={(e) => set('ui_language', e.target.value as UiLanguage)}>
                 {uiChoices.map((l) => (

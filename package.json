@@ -15,7 +15,8 @@
     "test:pwa": "rm -rf .pwa-test && VITE_SUPABASE_URL=https://mockproj.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mockkey123 vite build --outDir .pwa-test && node scripts/e2e/pwa.cjs .pwa-test .",
     "test:ui": "rm -rf .ui-test && VITE_SUPABASE_URL=https://mockproj.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mockkey123 vite build --outDir .ui-test && node scripts/e2e/ui.cjs .ui-test .",
     "ios:sync": "npm run build && cap sync ios",
-    "ios:assets": "node scripts/ios/make-assets.cjs"
+    "ios:assets": "node scripts/ios/make-assets.cjs",
+    "ios:screenshots": "rm -rf .shots-build && VITE_SUPABASE_URL=https://mockproj.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mockkey123 vite build --outDir .shots-build && node scripts/ios/screenshots.cjs"
   },
   "dependencies": {
     "@capacitor/app": "8.1.2",

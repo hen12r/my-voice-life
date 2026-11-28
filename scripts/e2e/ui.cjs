@@ -11,9 +11,9 @@ const SESSION = { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: 'u1', exp
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const now = Date.now();
 const DATA = {
-  notes: [{ id: 'n1', body: 'Buy a birthday present for Mum', title: null, is_pinned: false, category_id: null, created_at: new Date(now - 864e5).toISOString(), updated_at: new Date().toISOString() }],
-  tasks: [{ id: 't1', title: 'Finish the maths homework', notes: null, status: 'open', priority: 'high', due_date: null, category_id: null, created_at: new Date().toISOString(), completed_at: null }],
-  reminders: [{ id: 'r1', title: 'Call the school', notes: null, remind_at: new Date(now + 36e5).toISOString(), timezone: 'UTC', recurrence: 'none', status: 'scheduled', category_id: null, created_at: new Date().toISOString() }],
+  notes: [{ id: 'n1', body: 'Buy a birthday present for Mum and remember to ask about the reading club every first Saturday of the month', title: null, is_pinned: false, category_id: null, created_at: new Date(now - 864e5).toISOString(), updated_at: new Date().toISOString() }],
+  tasks: [{ id: 't1', title: 'Finish the maths homework and revise the whole history chapter before Friday', notes: null, status: 'open', priority: 'high', due_date: null, category_id: null, created_at: new Date().toISOString(), completed_at: null }],
+  reminders: [{ id: 'r1', title: 'Call the school secretary about the trip permission form and the bus time', notes: null, remind_at: new Date(now + 36e5).toISOString(), timezone: 'UTC', recurrence: 'none', status: 'scheduled', category_id: null, created_at: new Date().toISOString() }],
   events: [{ id: 'e1', title: 'Football match', notes: null, starts_at: new Date(now + 2 * 864e5).toISOString(), ends_at: null, all_day: false, location: null, timezone: 'UTC', category_id: null, created_at: new Date().toISOString() }],
   voice_sessions: [{ id: 'v1', transcript: 'Remind me to call the school', created_at: new Date().toISOString() }],
   categories: [{ id: 'c1', name: 'School', color: '#8b6cff', is_default: true }],
@@ -86,7 +86,9 @@ const PAGES = ['/app', '/app/notes', '/app/tasks', '/app/schedule', '/app/captur
           const lum = (c) => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
           // Any visible element with a pure white background in dark mode is a missed token.
           const whites = [...document.querySelectorAll('body *')].filter((el) => { const st = getComputedStyle(el); const r = el.getBoundingClientRect(); return r.width > 40 && r.height > 20 && st.visibility !== 'hidden' && st.backgroundColor === 'rgb(255, 255, 255)'; }).map((el) => el.className.toString().slice(0, 60));
-          return { theme: document.documentElement.dataset.theme, bodyLum: lum(bg), overflow: document.documentElement.scrollWidth > innerWidth + 1, whites: whites.slice(0, 3) };
+          // Anything inside the page content whose right edge passes the screen edge (clipped or not).
+          const wide = [...document.querySelectorAll('main *')].filter((el) => { const r = el.getBoundingClientRect(); const st = getComputedStyle(el); return r.width > 0 && st.visibility !== 'hidden' && st.display !== 'none' && r.right > innerWidth + 1; }).map((el) => `${el.tagName}.${el.className.toString().slice(0, 40)}`);
+          return { theme: document.documentElement.dataset.theme, bodyLum: lum(bg), overflow: document.documentElement.scrollWidth > innerWidth + 1 || wide.length > 0, wide: wide.slice(0, 2), whites: whites.slice(0, 3) };
         });
         const whitesOk = p === '/' ? true : s.whites.length === 0;
         check(`1 dark ${w}px ${p}`, s.theme === 'dark' && s.bodyLum < 0.15 && !s.overflow && whitesOk, s);

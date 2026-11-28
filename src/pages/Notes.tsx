@@ -49,7 +49,7 @@ export default function Notes() {
       </div>
       {error && <div className="mb-4"><Alert>{error}</Alert></div>}
       {!notes ? <Spinner label={t('common.loading')} /> : shown.length === 0 ? <Card><EmptyState icon={<NotebookPen className="size-6" />} text={t('notes.empty')} /></Card> : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {shown.map((n) => {
             const Icon = KIND_ICON[n.kind];
             const cat = n.category_id ? byId.get(n.category_id) : null;
